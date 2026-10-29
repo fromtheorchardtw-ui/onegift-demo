@@ -70,3 +70,13 @@
 		if (active) { list.scrollLeft = active.offsetLeft - list.clientWidth / 2 + active.offsetWidth / 2; update(); }
 	});
 })();
+
+/* 4. 排序選「自訂價格區間」:不送出,改顯示最低價 / 最高價欄位(搶在 WooCommerce 自動送出之前攔下) */
+document.addEventListener('change', function (e) {
+	var sel = e.target;
+	if (!sel.matches || !sel.matches('.woocommerce-ordering select.orderby') || sel.value !== 'wz-range') return;
+	e.stopImmediatePropagation();
+	e.stopPropagation();
+	var box = document.querySelector('.wz-price-range');
+	if (box) { box.hidden = false; var i = box.querySelector('input[name=min_price]'); if (i) i.focus(); }
+}, true);
