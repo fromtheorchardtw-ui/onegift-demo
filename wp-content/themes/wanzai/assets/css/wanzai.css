@@ -737,3 +737,32 @@ html[lang^="en"] .wz-type.has-img .wz-type-cap small { display: none; }
 .wz-note-block ol.wz-note-sub > li { counter-increment: sub; margin-top: 2px; }
 .wz-note-block ol.wz-note-sub > li::before { content: "(" counter(sub) ") "; }
 .wz-notes-back { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0 10px; }
+
+/* ═══ 2026-11-06 各校 / 品牌 IG 追蹤按鈕(學校頁:桌機在分類欄下方、手機在商品下方;品牌頁:介紹文字下方) ═══ */
+.wz-ig-badge { display: inline-flex; align-items: center; gap: 10px; color: var(--c-black); border: 1px solid #e2e2e2; border-radius: 10px; padding: 10px 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.wz-ig-badge:hover { color: var(--c-black); border-color: #bbb; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.wz-ig-badge svg { flex: none; }
+.wz-ig-badge small { display: block; font-size: 12px; color: var(--c-text); line-height: 1.4; }
+.wz-ig-badge b { display: block; font-size: 15px; font-weight: 600; letter-spacing: .3px; line-height: 1.4; }
+.wz-ig-side { margin-top: 32px; }
+.wz-side a.wz-ig-badge { display: inline-flex; padding: 10px 14px; font-size: inherit; font-weight: 400; letter-spacing: 0; color: var(--c-black); }   /* 蓋過分類欄連結的樣式 */
+.wz-side a.wz-ig-badge::after { display: none; }
+.wz-ig-bottom { display: none; }
+.wz-ig-brand { margin-top: 22px; }
+@media (max-width: 768px) {   /* 跟左側分類欄同一個斷點:手機沒有分類欄才顯示 */
+	.wz-ig-bottom { display: flex; width: max-content; margin: 36px auto 8px; }
+}
+
+/* ═══ 2026-12-07 客製化商品描述(客戶文件轉成的大標 / 小標 / 注意事項) ═══ */
+.woocommerce-Tabs-panel--description h3 { font-size: 20px; font-weight: 700; margin: 0 0 14px; }
+.woocommerce-Tabs-panel--description h4 { font-size: 16px; font-weight: 700; margin: 26px 0 8px; padding-left: 10px; border-left: 3px solid var(--c-black); }
+.woocommerce-Tabs-panel--description p { font-size: 15px; line-height: 1.85; margin: 0 0 6px; }
+.wz-desc-notes { list-style: none; margin: 28px 0 0; padding: 14px 18px; background: #f5f5f5; border-radius: 6px; font-size: 13px; color: var(--c-text); line-height: 1.8; }
+.wz-desc-notes li::before { content: "．"; }
+
+/* 電腦 / 手機版 Banner 切換(wz_slide_img):各區塊的 img 樣式會蓋過 .wz-slide-*,這裡統一強制 */
+img.wz-slide-mob { display: none !important; }
+@media (max-width: 768px) {
+	img.wz-slide-desk { display: none !important; }
+	img.wz-slide-mob { display: block !important; }
+}
